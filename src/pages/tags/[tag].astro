@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const allTags = [...new Set(posts.flatMap(p => p.data.tags))];
+  return allTags.map(tag => ({
+    params: { tag },
+    props: { posts: posts.filter(p => p.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<html>
+<body>
+  <h1>Posts tagged: #{tag}</h1>
+  {posts.map(post => (
+    <article>
+      <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+    </article>
+  ))}
+</body>
+</html>

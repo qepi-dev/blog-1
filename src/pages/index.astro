@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog'))
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<html>
+<head><title>My Blog</title></head>
+<body>
+  <h1>My Blog</h1>
+  {posts.map(post => (
+    <article>
+      <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+      <p>{post.data.description}</p>
+      {post.data.tags.map(tag => (
+        <a href={`/tags/${tag}`}>#{tag}</a>
+      ))}
+    </article>
+  ))}
+</body>
+</html>
